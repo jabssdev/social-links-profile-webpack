@@ -9,7 +9,7 @@ function preloadFont(href) {
 	link.href = href;
 	link.as = "font";
 	link.type = "font/ttf";
-	link.crossOrigin = "crossorigin";
+	link.crossOrigin = "anonymous";
 
 	document.head.appendChild(link);
 }

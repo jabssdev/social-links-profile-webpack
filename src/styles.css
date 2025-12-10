@@ -147,7 +147,7 @@ main {
 	outline-offset: 2px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
 	main {
 		width: 100%;
 		max-width: 40rem;
