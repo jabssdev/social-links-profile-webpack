@@ -29,7 +29,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [GitHub Repository](https://github.com/jabssdev/social-links-profile)
+- Solution URL: [GitHub Repository](https://github.com/jabssdev/social-links-profile-webpack)
 - Live Site URL: [Live Demo](https://social-links-profile-jabssdev.netlify.app/)
 
 ## My process
