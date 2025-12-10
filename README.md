@@ -14,9 +14,6 @@ This is a solution to the [Social links profile challenge on Frontend Mentor](ht
   - [Continued development](#continued-development)
   - [Useful resources](#useful-resources)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
 
 ## Overview
 
@@ -28,85 +25,124 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
-
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it.
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+![Social Links Profile Screenshot](./src/assets/images/screenshot.png)
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [GitHub Repository](https://github.com/jabssdev/social-links-profile)
+- Live Site URL: [Live Demo](https://social-links-profile-jabssdev.netlify.app/)
 
 ## My process
 
 ### Built with
 
 - Semantic HTML5 markup
-- CSS custom properties
+- CSS custom properties (CSS variables)
 - Flexbox
-- CSS Grid
-- Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
-
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+- BEM methodology for CSS naming
+- Modern CSS units (rem, clamp, dvh)
+- Webpack 5 - Module bundler
+- html-loader - For processing HTML templates
+- MiniCssExtractPlugin - For CSS extraction
+- Webpack Dev Server - For local development
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+Through this project, I strengthened my understanding of several key concepts:
 
-To see how you can add code snippets, see below:
+**1. BEM Methodology for Scalable CSS**
 
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
+I implemented BEM (Block Element Modifier) naming convention for better CSS organization and maintainability:
 
 ```css
-.proud-of-this-css {
-	color: papayawhip;
+.profile-card__avatar {
+	width: 9.6rem;
+	height: 9.6rem;
+	border-radius: 50%;
+}
+
+.profile-card__social-link:hover {
+	color: var(--clr-grey-900);
+	background-color: var(--clr-green);
 }
 ```
 
+**2. Programmatic Font Preloading**
+
+I created a JavaScript function to dynamically preload fonts for better performance:
+
 ```js
-const proudOfThisFunc = () => {
-	console.log("🎉");
-};
+function preloadFont(href) {
+	const link = document.createElement("link");
+	link.rel = "preload";
+	link.href = href;
+	link.as = "font";
+	link.type = "font/ttf";
+	link.crossOrigin = "crossorigin";
+	document.head.appendChild(link);
+}
+
+preloadFont(InterRegular);
+preloadFont(InterSemiBold);
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+**3. Comprehensive Accessibility with ARIA Labels**
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+Ensuring external links are properly labeled for screen reader users:
+
+```html
+<a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener noreferrer" aria-label="Go to the Frontend Mentor website"> Frontend Mentor </a>
+```
+
+**4. Focus States for Keyboard Navigation**
+
+Implementing visible focus indicators for better accessibility:
+
+```css
+.profile-card__social-link:focus,
+.profile-card__social-link:focus-visible {
+	outline: 2px solid var(--clr-green);
+	outline-offset: 2px;
+}
+```
+
+**5. Respecting User Preferences**
+
+Adding support for reduced motion to improve accessibility:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+	.profile-card__social-link {
+		transition: none;
+	}
+}
+```
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+In future projects, I want to continue focusing on:
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+- **Advanced CSS**: Exploring CSS Grid layouts and container queries for more sophisticated responsive designs
+- **Accessibility**: Implementing skip links and testing with screen readers for comprehensive keyboard navigation
+- **JavaScript Frameworks**: Learning React to build more interactive and dynamic user interfaces
+- **Performance Optimization**: Implementing lazy loading, code splitting, and advanced Webpack optimization techniques
+- **Modern Build Tools**: Exploring Vite and other modern alternatives to Webpack for faster development
+- **CSS Architecture**: Deepening understanding of CSS Modules and CSS-in-JS solutions for component-based architectures
+- **Testing**: Implementing unit and accessibility testing to ensure code quality and inclusivity
 
 ### Useful resources
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+- [Webpack Documentation](https://webpack.js.org/concepts/) - Essential for understanding module bundling and asset management. The guides on loaders and plugins were particularly helpful.
+- [CSS-Tricks: A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) - Great visual reference for Flexbox properties and centering techniques.
+- [MDN Web Docs: CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/--*) - Comprehensive guide on using CSS variables effectively.
+- [MDN Web Docs: clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) - Helped me understand fluid typography and responsive font sizing.
+- [BEM Methodology](https://getbem.com/) - Clear explanation of BEM naming convention and its benefits for CSS architecture.
+- [web.dev: Link rel="noopener"](https://web.dev/external-anchors-use-rel-noopener/) - Explained the security implications of external links and best practices.
+- [MDN Web Docs: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) - Understanding how to respect user accessibility preferences.
+- [Webpack html-loader](https://webpack.js.org/loaders/html-loader/) - Critical for understanding how to process HTML files and their assets in Webpack.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+- LinkedIn - [@jabssdev](https://www.linkedin.com/in/jabssdev/)
+- Frontend Mentor - [@jabssdev](https://www.frontendmentor.io/profile/jabssdev)
+- Instagram - [@jabssdev](https://www.instagram.com/jabssdev/)
